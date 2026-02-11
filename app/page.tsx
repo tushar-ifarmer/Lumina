@@ -1,65 +1,133 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import {
+  Users,
+  DollarSign,
+  Briefcase,
+  Target,
+  Clock,
+  ArrowUpRight
+} from 'lucide-react';
+import { StatCard } from "@/components/dashboard/stat-card";
+import { RevenueChart } from "@/components/dashboard/revenue-chart";
+import { DealsChart } from "@/components/dashboard/deals-chart";
+import { formatCurrency } from "@/lib/utils";
+import { CONTACTS } from "@/utils/dummy-data";
+import { PageTransition, FadeIn } from "@/components/animation-wrapper";
+
+export default function Dashboard() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <PageTransition>
+      <div className="space-y-8">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Dashboard Overview</h1>
+          <p className="text-muted-foreground mt-1">Welcome back! Here&apos;s what&apos;s happening with your business today.</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <FadeIn delay={0.1}>
+            <StatCard
+              title="Total Revenue"
+              value={formatCurrency(125400)}
+              description="Across 42 closed deals"
+              icon={DollarSign}
+              trend="up"
+              trendValue="12.5%"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <StatCard
+              title="Active Leads"
+              value="156"
+              description="New leads this month"
+              icon={Target}
+              trend="up"
+              trendValue="8.2%"
+            />
+          </FadeIn>
+          <FadeIn delay={0.3}>
+            <StatCard
+              title="Conversion Rate"
+              value="24.8%"
+              description="+2.4% from last month"
+              icon={ArrowUpRight}
+              trend="up"
+              trendValue="4.1%"
+            />
+          </FadeIn>
+          <FadeIn delay={0.4}>
+            <StatCard
+              title="Active Deals"
+              value="64"
+              description="Total pipeline value: $3.2M"
+              icon={Briefcase}
+              trend="down"
+              trendValue="1.2%"
+            />
+          </FadeIn>
         </div>
-      </main>
-    </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <FadeIn delay={0.5}>
+            <RevenueChart />
+          </FadeIn>
+          <FadeIn delay={0.6}>
+            <DealsChart />
+          </FadeIn>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <FadeIn delay={0.7} className="lg:col-span-2">
+            <div className="bg-card border border-border rounded-xl p-6 h-full">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-lg font-bold">Recent Deals</h3>
+                <button className="text-sm font-medium text-primary hover:underline">View all deals</button>
+              </div>
+              <div className="space-y-4">
+                {CONTACTS.slice(0, 5).map((contact, i) => (
+                  <div key={contact.id} className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-secondary/50 transition-colors">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-bold text-secondary-foreground">
+                        {contact.name.charAt(0)}
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-sm">{contact.name}</h4>
+                        <p className="text-xs text-muted-foreground">{contact.company}</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-sm">{formatCurrency([45000, 12000, 8500, 150000, 3500][i])}</p>
+                      <p className="text-xs text-emerald-500 font-medium whitespace-nowrap">Negotiation</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.8}>
+            <div className="bg-card border border-border rounded-xl p-6 h-full">
+              <h3 className="text-lg font-bold mb-6">Recent Activity</h3>
+              <div className="space-y-6">
+                {[1, 2, 3, 4, 5].map((_, i) => (
+                  <div key={i} className="flex gap-4">
+                    <div className="relative">
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                        <Clock className="w-4 h-4 text-primary" />
+                      </div>
+                      {i < 4 && <div className="absolute top-8 left-4 w-px h-6 bg-border" />}
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium">New deal created for <span className="text-primary">Stellar Systems</span></p>
+                      <p className="text-xs text-muted-foreground mt-1">2 hours ago</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </PageTransition>
   );
 }
