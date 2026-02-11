@@ -37,7 +37,7 @@ export function InteractionHistory({ interactions }: { interactions: Interaction
             </div>
 
             <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-border before:via-border before:to-transparent">
-                {interactions.length > 0 ? interactions.map((interaction, i) => {
+                {interactions.length > 0 ? interactions.map((interaction) => {
                     const Icon = ICON_MAP[interaction.type];
                     return (
                         <div key={interaction.id} className="relative flex items-start gap-6 group">
