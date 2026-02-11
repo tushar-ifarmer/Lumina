@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
     Users,
     Search,
@@ -9,7 +10,8 @@ import {
     Mail,
     Phone,
     ArrowUpDown,
-    Plus
+    Plus,
+    ExternalLink
 } from 'lucide-react';
 import { CONTACTS } from '@/utils/dummy-data';
 import { cn } from '@/lib/utils';
@@ -74,11 +76,21 @@ export default function ContactsPage() {
                                 <tr key={contact.id} className="hover:bg-secondary/30 transition-colors group">
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
-                                                {contact.name.charAt(0)}
+                                            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-border">
+                                                <img
+                                                    src={contact.avatar}
+                                                    alt={contact.name}
+                                                    className="w-full h-full object-crop"
+                                                />
                                             </div>
                                             <div>
-                                                <p className="font-semibold text-sm">{contact.name}</p>
+                                                <Link
+                                                    href={`/contacts/${contact.id}`}
+                                                    className="font-semibold text-sm hover:text-primary transition-colors flex items-center gap-1 group/link"
+                                                >
+                                                    {contact.name}
+                                                    <ExternalLink className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                                                </Link>
                                                 <p className="text-xs text-muted-foreground">{contact.email}</p>
                                             </div>
                                         </div>

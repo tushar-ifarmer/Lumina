@@ -7,6 +7,7 @@ import {
     Users,
     Briefcase,
     CheckSquare,
+    BarChart3,
     Settings,
     LogOut,
     ChevronRight
@@ -15,6 +16,7 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
     { name: 'Dashboard', icon: LayoutDashboard, href: '/' },
+    { name: 'Analytics', icon: BarChart3, href: '/analytics' },
     { name: 'Contacts', icon: Users, href: '/contacts' },
     { name: 'Deals', icon: Briefcase, href: '/deals' },
     { name: 'Tasks', icon: CheckSquare, href: '/tasks' },

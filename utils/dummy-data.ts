@@ -2,11 +2,28 @@ export interface Contact {
   id: string;
   name: string;
   email: string;
+  phone: string;
   company: string;
   role: string;
   status: 'Active' | 'Lead' | 'Customer' | 'Inactive';
   lastContacted: string;
   avatar: string;
+  bio: string;
+  address: string;
+  socials: {
+    linkedin?: string;
+    twitter?: string;
+    github?: string;
+  };
+}
+
+export interface Interaction {
+  id: string;
+  contactId: string;
+  type: 'Email' | 'Call' | 'Meeting' | 'Note';
+  content: string;
+  date: string;
+  user: string;
 }
 
 export interface Deal {
@@ -27,22 +44,78 @@ export interface Task {
   status: 'Todo' | 'In Progress' | 'Completed';
 }
 
+const AVATARS = [
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop',
+];
+
 export const CONTACTS: Contact[] = [
-  { id: '1', name: 'Alex Thompson', email: 'alex@lumina.io', company: 'Lumina Tech', role: 'CTO', status: 'Customer', lastContacted: '2024-02-10', avatar: 'https://i.pravatar.cc/150?u=1' },
-  { id: '2', name: 'Sarah Chen', email: 'sarah@horizon.com', company: 'Horizon Solutions', role: 'Head of Sales', status: 'Lead', lastContacted: '2024-02-11', avatar: 'https://i.pravatar.cc/150?u=2' },
-  { id: '3', name: 'Marcus Miller', email: 'm.miller@stellar.biz', company: 'Stellar Systems', role: 'Director', status: 'Active', lastContacted: '2024-02-09', avatar: 'https://i.pravatar.cc/150?u=3' },
-  { id: '4', name: 'Elena Rodriguez', email: 'elena@vortex.net', company: 'Vortex Media', role: 'CEO', status: 'Customer', lastContacted: '2024-02-08', avatar: 'https://i.pravatar.cc/150?u=4' },
-  { id: '5', name: 'James Wilson', email: 'james@peak.co', company: 'Peak Performance', role: 'Manager', status: 'Inactive', lastContacted: '2024-01-25', avatar: 'https://i.pravatar.cc/150?u=5' },
-  ...Array.from({ length: 95 }, (_, i) => ({
-    id: (i + 6).toString(),
-    name: `User ${i + 6}`,
-    email: `user${i + 6}@example.com`,
+  {
+    id: '1',
+    name: 'Alex Thompson',
+    email: 'alex@lumina.io',
+    phone: '+1 (555) 123-4567',
+    company: 'Lumina Tech',
+    role: 'CTO',
+    status: 'Customer',
+    lastContacted: '2024-02-10',
+    avatar: AVATARS[0],
+    bio: 'Tech visionary and early adopter. Focused on scaling Lumina Tech to new heights with AI-driven solutions.',
+    address: 'Silicon Valley, CA',
+    socials: { linkedin: 'https://linkedin.com/in/alex-thompson', twitter: 'https://twitter.com/alex_t' }
+  },
+  {
+    id: '2',
+    name: 'Sarah Chen',
+    email: 'sarah@horizon.com',
+    phone: '+1 (555) 987-6543',
+    company: 'Horizon Solutions',
+    role: 'Head of Sales',
+    status: 'Lead',
+    lastContacted: '2024-02-11',
+    avatar: AVATARS[2],
+    bio: 'Sales veteran with a passion for customer success and sustainable growth.',
+    address: 'New York, NY',
+    socials: { linkedin: 'https://linkedin.com/in/sarah-chen' }
+  },
+  {
+    id: '3',
+    name: 'Marcus Miller',
+    email: 'm.miller@stellar.biz',
+    phone: '+44 20 7946 0958',
+    company: 'Stellar Systems',
+    role: 'Director',
+    status: 'Active',
+    lastContacted: '2024-02-09',
+    avatar: AVATARS[1],
+    bio: 'Industry leader in cloud infrastructure and enterprise security.',
+    address: 'London, UK',
+    socials: { github: 'https://github.com/marcus-m' }
+  },
+  ...Array.from({ length: 97 }, (_, i) => ({
+    id: (i + 4).toString(),
+    name: `User ${i + 4}`,
+    email: `user${i + 4}@example.com`,
+    phone: `+1 (555) ${Math.floor(Math.random() * 899 + 100)}-${Math.floor(Math.random() * 8999 + 1000)}`,
     company: `Company ${Math.floor(i / 5) + 1}`,
     role: ['CEO', 'Manager', 'Developer', 'Designer', 'HR'][i % 5],
     status: (['Active', 'Lead', 'Customer', 'Inactive'] as const)[i % 4],
     lastContacted: `2024-02-${(i % 28) + 1}`.padStart(10, '0'),
-    avatar: `https://i.pravatar.cc/150?u=${i + 6}`,
+    avatar: AVATARS[i % AVATARS.length],
+    bio: `A professional in the ${['technology', 'finance', 'healthcare', 'education'][i % 4]} sector with a focus on optimization.`,
+    address: `${['Chicago', 'Austin', 'Miami', 'Seattle', 'Denver'][i % 5]}, USA`,
+    socials: {}
   }))
+];
+
+export const INTERACTIONS: Interaction[] = [
+  { id: 'i1', contactId: '1', type: 'Email', content: 'Discussed Q1 roadmap and potential upsell for enterprise features.', date: '2024-02-10 14:30', user: 'Current User' },
+  { id: 'i2', contactId: '1', type: 'Call', content: 'Quick sync on the latest deployment. Client is very happy.', date: '2024-02-08 10:15', user: 'Current User' },
+  { id: 'i3', contactId: '2', type: 'Meeting', content: 'Initial discovery call. Identified key pain points in their current workflow.', date: '2024-02-11 11:00', user: 'Sales Rep' },
 ];
 
 export const DEALS: Deal[] = [
